@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body {
+            background-color: black;
+            color: gold;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+        .clock {
+            font-size: 48px;
+            margin: 20px 0;
+        }
+        .timezone {
+            font-size: 24px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Digital Clock</h1>
+    <div class="clock" id="utcClock">UTC: <span id="utcTime"></span></div>
+    <div class="clock" id="estClock">EST: <span id="estTime"></span></div>
+    <div class="clock" id="gmtClock">GMT: <span id="gmtTime"></span></div>
+    <div class="clock" id="istClock">IST: <span id="istTime"></span></div>
+    <div class="clock" id="jstClock">JST: <span id="jstTime"></span></div>
+    <div class="clock" id="aestClock">AEST: <span id="aestTime"></span></div>
+
+    <script>
+        function updateClocks() {
+            const timezones = {
+                utc: 0,
+                est: -5,
+                gmt: 0,
+                ist: 5.5,
+                jst: 9,
+                aest: 11,
+            };
+
+            const now = new Date();
+            document.getElementById('utcTime').innerHTML = now.toUTCString().substring(17, 25);
+            document.getElementById('estTime').innerHTML = new Date(now.getTime() + timezones.est * 3600 * 1000).toLocaleTimeString();
+            document.getElementById('gmtTime').innerHTML = new Date(now.getTime() + timezones.gmt * 3600 * 1000).toLocaleTimeString();
+            document.getElementById('istTime').innerHTML = new Date(now.getTime() + timezones.ist * 3600 * 1000).toLocaleTimeString();
+            document.getElementById('jstTime').innerHTML = new Date(now.getTime() + timezones.jst * 3600 * 1000).toLocaleTimeString();
+            document.getElementById('aestTime').innerHTML = new Date(now.getTime() + timezones.aest * 3600 * 1000).toLocaleTimeString();
+        }
+
+        setInterval(updateClocks, 1000);
+        updateClocks();
+    </script>
+</body>
+</html>
